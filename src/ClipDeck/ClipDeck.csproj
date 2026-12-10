@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <!-- Disabled deliberately: UseWPF + UseWindowsForms together make bare names like
+         Application, MessageBox, Point and Size ambiguous. Explicit usings + aliases instead. -->
+    <ImplicitUsings>disable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>ClipDeck</AssemblyName>
+    <RootNamespace>ClipDeck</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\clipdeck.ico</ApplicationIcon>
+    <Product>ClipDeck</Product>
+    <Version>0.2.0</Version>
+    <!-- Must stay off: WPF resolves a specific culture when laying out text, and
+         invariant globalization makes every templated control throw on first render. -->
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <!-- Process-specific loopback capture (Discord-only audio) needs Win10 2004+. -->
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NAudio" Version="3.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\clipdeck.ico" />
+    <Resource Include="Assets\clipdeck-idle.ico" />
+    <Resource Include="Assets\clipdeck-rec.ico" />
+    <Resource Include="Assets\clipdeck-error.ico" />
+    <!-- ArialTall (bingbof.lol's face, built from Arimo; SIL OFL 1.1, licence beside it) -->
+    <Resource Include="Assets\Fonts\ArialTall-Regular.ttf" />
+    <Resource Include="Assets\Fonts\ArialTall-Bold.ttf" />
+    <!-- bingbof.lol's hover tick (audio/hover.opus), as WAV so no codec is needed -->
+    <Resource Include="Assets\hover.wav" />
+    <None Include="Assets\Fonts\OFL.txt" CopyToOutputDirectory="PreserveNewest" Link="Fonts\OFL.txt" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,16 @@
+# Build output
+bin/
+obj/
+
+# IDE
+.vs/
+.idea/
+*.user
+*.suo
+
+# Local test artefacts
+TestResults/
+
+# Release packaging (tools/package.ps1)
+dist/
+*.received.*
